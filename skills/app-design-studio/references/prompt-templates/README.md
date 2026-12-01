@@ -4,6 +4,18 @@
 
 **Two modes** (`../design-craft.md`): *brief* for first renders (80-150 words: product, audience, the screen's job, the facts that must be true, the feel, "make good design decisions yourself", plus the FORMAT line) and *locked* (the 6 blocks below) for siblings after the pick and for fixes. Start with brief; lock only what must agree.
 
+**Screen-prompt wording to add to every mobile screen prompt** (generic; see also `../rule-templates.md`):
+- Read the screen as a finished product: clear hierarchy, consistent alignment and sizing, comfortable touch targets, safe areas respected, more than colour alone for important states.
+- Compose around this screen's own purpose and content; keep appropriate navigation but do not copy another screen's layout or add unrelated sections.
+- Who reads decides how much is written (little-reading audiences: pictures, shapes, numbers, one-or-two-word labels; detail-heavy audiences: detail in full). Reading matter the app exists to show keeps its real length.
+- Name a card, row or button once; no sentence under it that explains it again; no line telling people how to use an ordinary control; do not print the screen's purpose as text.
+- Never the same headline or place twice on one screen; one thing leads and has room; what does not serve the purpose is left out, not made smaller.
+- Pictures and illustration appear where the screen greets, waits, is empty, confirms or has something to show, finished and about this screen; the opening scene of the reference is not carried over as a banner. Working screens get no large decorative picture or welcome headline above the work.
+- One way back at the top, same on every screen. A wait is shown one way (bar or placeholders), never plus a spinner.
+- One moment of one screen per image: never several screens, steps or states side by side.
+- Do not invent factual, financial, medical or safety claims; use only requested states and features. Today's date is stated and every date agrees with it.
+- For several screens on one sheet, use `../directions.md`.
+
 Every locked image prompt has the same 6 blocks in this order. Order matters: the model weights the start most, and the bible must not be diluted.
 
 ```

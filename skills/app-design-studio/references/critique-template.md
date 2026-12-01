@@ -1,5 +1,7 @@
 # Self-critique template (write one per generated image, `reports/critique/<id>.md`)
 
+Scoring steps and verdict thresholds are in `qa-rubric.md`; repair lines for each tag are in `rule-templates.md`.
+
 Do this after EVERY render, before showing the user. Open the image; do not score from memory.
 
 ```
