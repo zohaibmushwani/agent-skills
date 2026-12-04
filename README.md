@@ -1,6 +1,6 @@
 # agent-skills
 
-Seven [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Code and other skill-aware agents.
+Eight [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Code and other skill-aware agents.
 
 | Skill | What it does | Use it when |
 |---|---|---|
@@ -11,6 +11,7 @@ Seven [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Cod
 | [`aso-research`](skills/aso-research) | ASO and market research for Google Play / App Store with free open data: autocomplete keyword ideas, competitor listings, metadata limit checks, keyword frequency, and honest MEASURED / ESTIMATE / UNKNOWN labels where paid tools (Sensor Tower, AppFigures) would be needed. | You want store-listing and competitor research without paid ASO tools. |
 | [`store-screenshots`](skills/store-screenshots) | Headline-led App Store / Google Play screenshot sets like top-chart apps: message map, set style, Codex prompts with the real screens attached, text-and-truth check, exact store sizes. | You need store listing screenshots that convert. |
 | [`app-design-studio`](skills/app-design-studio) | Turns an app name or website/web-app idea into a full high-fidelity design set (portrait mobile screens, or desktop + mobile web pages; states, dialogs, components) with no device or browser frame, and audits it with measurable usability gates. | You need a complete mobile or web UI design repository, not one mockup. |
+| [`stitch-design`](skills/stitch-design) | Designs a whole app in Google Stitch end to end: screen inventory, expert prompts, automatic completion detection, visual critique and fix rounds, motion, landscape and developer arrangement guidance, and lessons it records as it goes. | You want Stitch to produce every screen and dialog without babysitting each prompt. |
 
 ## Install
 **Claude Code (plugin marketplace)**
@@ -23,6 +24,7 @@ Seven [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Cod
 ## Requirements
 - Python 3.9+ (scripts use the standard library only, except the Node probe in `aso-research`; `screenshot-to-compose` scripts need Pillow: `pip install pillow`).
 - `oss-first-development`: [GitHub CLI](https://cli.github.com) logged in (`gh auth login`) for repo probing and topic sweeps; a web search tool for dorks.
+- `stitch-design`: the Claude desktop app (it drives Stitch in the built-in browser) and your own Google sign-in. Optional reminder hook: `python3 skills/stitch-design/scripts/install_hook.py`. Completion detection relies on undocumented Stitch network requests and may need updating if Google changes them.
 - `app-design-studio`: Node 18+ and Playwright with Chromium for `render_screens.mjs` (HTML-render route); an image model is optional.
 
 ## Try it

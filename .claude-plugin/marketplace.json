@@ -5,8 +5,8 @@
     {
       "name": "agent-skills",
       "source": "./",
-      "description": "Seven skills: research, design, screenshot-to-compose, quality gate, guidelines log, ASO research, store screenshots",
-      "version": "0.4.0"
+      "description": "Eight skills: research, design, screenshot-to-compose, quality gate, guidelines log, ASO research, store screenshots, Stitch design",
+      "version": "0.10.0"
     }
   ]
 }

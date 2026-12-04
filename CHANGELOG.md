@@ -1,4 +1,6 @@
 # Changelog
+## 0.10.0
+- New skill `stitch-design`: design an app in Google Stitch with inventory, prompt templates, completion detection (`scripts/wait.js`), pass/fail critique, fix rounds, motion, responsive and arrangement notes, optional reminder hook and two eval cases (written, not yet run).
 ## 0.8.1
 - app-design-studio: generic lessons on zoomed-in desktop renders (proportional SCALE paragraph, no oversized style reference), layout edits that re-crop (regenerate instead), critique template gains an "Avoid next time" line fed into the next prompt, new `zoomed-in` log tag.
 
