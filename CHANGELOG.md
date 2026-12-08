@@ -1,4 +1,8 @@
 # Changelog
+## 0.11.0
+- stitch-design: anchor screen with locked preamble, standardize pass and prompt shape from public sources (untested, labelled as such).
+- stitch-design: art-direction step and approval gate on 3 key screens, self-critique redesign template, Stitch's documented prompting/variation advice and how to study public examples, send/review/viewport fixes, close-project step, new lessons, one more eval case (written, not yet run).
+- stitch-design, after a 3-screen test run: template A fits imagery to the category, names a radius per control and repeats the signature on the result screen; chart and frame-height checks; quick mode for 5 screens or fewer; desktop-size review at `shift+0`; new lessons. These changes are not yet tested on a Stitch run.
 ## 0.10.0
 - New skill `stitch-design`: design an app in Google Stitch with inventory, prompt templates, completion detection (`scripts/wait.js`), pass/fail critique, fix rounds, motion, responsive and arrangement notes, optional reminder hook and two eval cases (written, not yet run).
 ## 0.8.1

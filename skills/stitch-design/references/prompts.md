@@ -3,7 +3,7 @@
 Replace <...>. One paragraph each when typing into Stitch.
 
 ## A. First prompt
-Design a high-fidelity <platform> app (<size>, <theme>) called <name>: <what it does>. Design system: <font>, primary <hex>, text <hex>, secondary text <hex>, background <hex>, accent <hex>; type scale <sizes>; radius <n>; spacing <grid>. Rich and realistic from the start: photographic hero images, illustrations, soft gradients, layered shadows, realistic sample content; never wireframe-like or empty. Accessibility: text at least 12sp, targets at least 48dp, strong contrast. Ads: <rules>. Create now only: <numbered screens, each with its elements and states>.
+Design a high-fidelity <platform> app (<size>, <theme>) called <name>: <what it does>, for <audience>. Art direction '<name>': <adjectives for the mood>; signature <one memorable surface or element>; signature art drawn as <vector or photo, how many layers, each object, solid hex fill per layer, height in dp, each layer clearly lighter or darker than its background, kept clear of text>; repeat the signature on the result screen; one dominant element per screen. Design system: <font>, primary <hex>, text <hex>, secondary text <hex>, background <hex>, accent <hex>; type scale <sizes>; radius <cards n, chips n, inputs n, buttons n>, one corner family with no square controls; spacing <grid>. Rich and realistic from the start: imagery that fits <category> (photos only if the product is visual, otherwise vector illustration or icons), soft gradients, layered shadows, realistic sample content; never wireframe-like or empty. Accessibility: text at least 12sp, targets at least 48dp, strong contrast. Ads: <rules>. Create now only these 3 screens: <hub, core task, result: elements in order, real sample content, state, what fills the lower part, with its height and its gap to the element above>. Empty, future or inactive items: <exact look, for example no fill, 1.5dp outline hex>.
 
 ## B. Next batch (4 to 6 related screens)
 <one line on what was good>. Same design system and rich realistic style. Create these new screens: 1) <screen>: <elements in order, sample content, state>. 2) ... Ads: <where none>. Text never below 12sp, targets at least 48dp. Nothing clipped, no large empty areas.
@@ -13,6 +13,18 @@ Change only <element> on <screen>; keep everything else. Problem now: <fault>. R
 
 ## D. Fix round
 <what improved>. Refine only <element/screen>, keep <list>. 1) <fault seen> -> <exact change with size/colour/copy>. 2) ... Change nothing else.
+
+## E. Redesign beside the old set
+Act as a world-class product designer. Self-critique of the current screens: <faults you saw>. Create <n> NEW screens named '<Screen> V2'; keep the existing screens unchanged. New art direction '<name>': <signature, colours with their one job each, type contrast, what to remove>. <SCREEN V2>: <dominant element, then the rest in order>. ... No text inside illustrations, no invented user facts, nothing clipped, no large empty areas.
+
+## F. Locked preamble (put before every batch)
+Follow the anchor screen '<name>'. Keep unchanged: bottom navigation <items in order, icons, labels>; header <position, back button, title style>; colours <name (#hex) for role>; fonts; radius; icon set; component styles.
+
+## G. Standardize pass (select the drifted screens first)
+Make the header and bottom navigation of the selected screens match '<anchor>' exactly: <items, icons, sizes>. Change nothing else.
+
+## Prompt shape
+One line of purpose and mood, then the design system (each colour as name, #hex, role), then numbered sections from top to bottom. For an edit: location, style, size, then "change only this". Do not mix a layout change and new components in one edit. Keep a prompt well under 5,000 characters.
 
 ## Skeletons that worked
 Shapes only. Fill every <...> from the current project; never reuse content from another one.

@@ -1,6 +1,6 @@
 {
   "name": "agent-skills",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Eight skills: oss-first-development (reuse open-source first), app-design-studio (mobile UI design repos with usability gates), screenshot-to-compose (design to Compose), android-compose-quality-gate (checklist + lint) and guidelines-log (durable rules), aso-research (free-data ASO) store-screenshots (store listing sets) and stitch-design (Google Stitch UI design).",
   "author": { "name": "zohaibmushwani" },
   "license": "MIT",
