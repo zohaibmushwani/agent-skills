@@ -36,3 +36,51 @@ Add only things seen. Correct or delete lines that stop being true. When a lesso
 - 2026-12-08 | review from a scaled-down screenshot | a correct icon was read as a wrong one | check small icons in a larger view before asking for a fix
 - 2026-12-08 | only a card radius given in the design system | chips and input fields came out square beside rounded keys and buttons | give a radius for chips, inputs and buttons too; fixed in one round
 - 2026-12-08 | bar chart with a dashed target line and a value on each bar | line ran through the values, labels were small | legend outside the plot, line behind bars, 12sp labels; if neighbours touch, move the unit into the title
+- 2026-12-09 | generate_screen_from_text via Stitch MCP with a long 2-screen prompt | tool timed out but screens appeared 3-5 min later | do not resend; wait, then list_screens
+- 2026-12-09 | edit_screens via MCP, "make mascot 170dp" | first round ignored size; explicit px style on svg and wrapper also did not show on the canvas | verify in browser at 100%; if two rounds fail, regenerate the screen with the size in the first prompt
+- 2026-12-09 | MCP screenshots after edit_screens | list_screens returned the old screenshot file for some screens | judge from the canvas in the browser, not from MCP screenshots
+- 2026-12-09 | MCP download_file for images | base64 too large for context | save tool-result file and decode with jq and base64 -d, then Read the png
+- 2026-12-09 | clicking the chat box when it is collapsed | typed text went to the canvas, not the chat | open chat first and screenshot before typing
+- 2026-12-09 | kid app, pre-reader audience | list-based home read as adult | adventure map, word tiles with speaker icons, one idea per screen worked in Reader and Garden screens
+- 2026-12-09 | three edit_screens calls via MCP sent in parallel on three different screens | all three replied "refined", but only one screen changed on the canvas | send MCP edits one at a time, or send them in the browser chat; always confirm on the canvas
+- 2026-12-09 | first prompt through MCP, tool timed out | screens appeared a few minutes later, no completion signal | use the browser chat with scripts/wait.js from the start, not MCP, when a completion signal is needed
+- 2026-12-09 | wait.js after a small single-screen edit | returned no-polls-seen although the edit had finished | for edits under about 30 s the job is already done; confirm with a screenshot instead of resending
+- 2026-12-09 | quick-action tiles beside a hero button with the same label | two controls did the same job | give the tiles different actions from the hero button in the first prompt
+- 2026-12-09 | chat screen with a single exchange | empty middle, clipped chip row | ask for two exchanges, a context chip and chips in two full rows from the start
+- 2026-12-09 | Reader batch of 6 via browser chat | MCP screenshots looked clean, but the canvas showed a dialog missing on one screen and raw JavaScript text inside another | always review on the canvas at 100%, never only MCP screenshots; ask for 'pure static markup, no JavaScript, nothing hidden at load' for dialogs and sheets
+- 2026-12-09 | wait.js on a generation | no-polls-seen for the whole job; page now polls rpcids f6CJY, also seen while idle | completion = placeholders stop shimmering on the canvas plus a screenshot; wait.js needs a new signal
+- 2026-12-09 | state screens of one page (selected, search, sheet, dialog backdrop) | each invented different page text and a wrong page count | paste the exact page copy and page count into every state prompt
+- 2026-12-09 | sheet with action row, chips and related list | last list row hidden behind the input | give the sheet 80 percent height and say 'both rows fully visible above the fixed input'
+- 2026-12-09 | a fix prompt on a screen | sometimes edits in place, sometimes creates a new screen beside the old one | after each fix check the row for duplicates
+
+- Splash/onboarding: state screens must keep identical element positions; the progress bar slot and the CTA slot are the same slot. Vivid red full-bleed backgrounds read harsh: use deep wine gradient. Multi-select + one prompt fixes several screens but one may still drift: re-check each at 100%.
+- Chat input: if the chat panel is collapsed or the send arrow moved, typing lands on the canvas; always screenshot before typing. Send arrow moves when the text box grows.
+- Language list: lists inside a fixed frame may get clipped mid-frame; ask for the list to run to the bottom edge. Flags as emoji work; user prefers flags and no search.
+
+- Backgrounds: full-bleed saturated red or dark red on splash/headers causes eye strain; use off-white with very light decoration (pale circles, faint dots). Keep strong colour for small hero cards only.
+- Settings: 12+ rows with tinted coloured icon tiles looks saturated; keep 8 rows, neutral grey line icons in a grey circle, accent colour only on toggles and one banner.
+- Premium: a flat gradient hero with a tiny icon feels cheap; ask for a rich vector illustration (glossy gold crown, floating glass cards, sparkles), gold accents only for premium, overlapping feature card, three tall plan cards, gradient CTA.
+- A prompt aimed at two screens when only one is selected may be applied to one and the reply claims both: always verify each screen on canvas and resend per screen.
+- Click the chat input and type a short prefix first, screenshot to confirm the text appears, then type the long prompt; otherwise the text lands on the canvas.
+- MCP edit_screens returns a success summary but the stored html/screenshot (list_screens, download_file) can stay unchanged and the canvas can render blank after reload, so the result cannot be verified; prefer chat-driven edits and confirm with a fresh MCP screenshot id.
+- After a reload the canvas may stay blank for minutes; use MCP screenshots of newly generated screens for review and do not delete screens from a blank canvas.
+- Generated state screens (toast, error) may reuse a saturated header from earlier drafts: check that headers match the anchor screen.
+- Sending a prompt while the previous generation is still running, or while a different screen gets selected by a stray click, can attach the prompt to the wrong screen or lose it: wait for 'Screens created', check the chip in the input, and re-check that the message appears in the chat after sending.
+- Generated dialogs in one batch drift in width and margin (32 vs 48px): add 'same dialog width 294dp, 48px side margin as the Exit dialog' to the preamble, and fix outliers afterwards.
+- Header colour drifts per batch (red bar vs light bar): state the app bar style explicitly in every prompt.
+- A dialog backdrop copied from an older screen goes stale when that screen is redesigned: when a base screen changes, regenerate every screen that embeds it as a dimmed background.
+- A password field built as an input element can render as a flat grey bar in the screenshot: ask for a div with dot characters instead.
+- On the canvas, shift-click or cmd-click does not multi-select; drag a marquee over one row, then shift+2 and the chips appear in chat. Delete a screen through right-click then Delete, not the Delete key.
+- A bottom control row can be silently dropped when a camera-style screen has a tall preview: ask for the controls explicitly with sizes and 'inside 884px', then check the bottom at 100%.
+- Clicking the chat box can lose the screen selection when the canvas re-lays out: confirm the chip is shown before sending an edit, otherwise it may create a new screen.
+- A long toolbar rebuild prompt sent to two screens at once broke both (overflow, lost labels). Fix bottom bars one screen at a time with a short prompt, and keep cmd+z handy on the canvas to revert a bad edit.
+- Asking Stitch to rebuild a bottom bar on a reader-style screen twice produced a clipped strip even with a short single-screen prompt. If the existing bar is readable, leave it; do not retry a third time.
+- 2026-12-09 | MCP list_screens width/height | every screen reports its real frame (780x1768 = 390x884 at 2x); some came back 1832 to 2504 | free overflow check with no canvas: any height above the requested size means the page is taller than the frame or clipped; fix or confirm it is meant to scroll
+- 2026-12-09 | MCP download_file on a screenshot after chat edits | returned a 390x884 near-blank JPEG | never trust an MCP screenshot alone; blank or stale ones happen
+- 2026-12-09 | MCP download_file on the html of the same screen | current and exact (new 64px bar present) | the html is the reliable MCP artifact: read it to verify what changed, instead of squinting at the canvas
+- 2026-12-09 | reading html of a passed screen | found chart text at font-size 10 and a fixed h-[884px] overflow-hidden root that hides overflow | html lint catches what the eye misses: font sizes under 12, targets under 48, off-palette hex, fixed frame height, script tags
+- 2026-12-09 | built-in browser tools cannot magnify | zoom only crops a downscaled shot | for pixel detail use computer-use app_zoom on a window that shows Stitch (browser windows are view-only, which is enough for reading); not yet tested here
+- 2026-12-09 | list_screens height 2088 while the canvas badge said 390 x 884 | stored screenshot height is not the frame | frame truth is get_project screenInstances (width, height, x, y) or the canvas size badge
+- 2026-12-09 | get_project screenInstances | lists hidden:true ghosts of screens deleted on the canvas, plus real exact-position stacks | use it to find stacked duplicates (same x,y) and ghosts; list_screens alone misreports duplicates
+- 2026-12-09 | update_project with screenInstances, hidden true, mask screen_instances | success reply, get_project unchanged | schema has x, y, label, hidden, groupId, groupName but the write did not take; test with one screen and re-read before trusting it for arrangement
+- 2026-12-09 | single-screen accessibility fix prompt (48px targets, 12px chart text) via marquee-selected chip | worked first time, html confirmed | state exact px and 'keep everything else', one screen per prompt

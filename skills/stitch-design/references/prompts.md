@@ -14,6 +14,9 @@ Change only <element> on <screen>; keep everything else. Problem now: <fault>. R
 ## D. Fix round
 <what improved>. Refine only <element/screen>, keep <list>. 1) <fault seen> -> <exact change with size/colour/copy>. 2) ... Change nothing else.
 
+## D2. Accessibility fix (one screen)
+Small accessibility fix on this screen only, keep everything else exactly as is and keep the frame exactly <390x884>. 1) <element>: must be at least <48px> by <48px> (visual size stays <24px>). 2) <text>: <12px> or larger. Pure static markup, no JavaScript, nothing hidden at load, everything visible inside <884px>. Verified to work in one round when sent to a single selected screen; give exact numbers, not 'larger'.
+
 ## E. Redesign beside the old set
 Act as a world-class product designer. Self-critique of the current screens: <faults you saw>. Create <n> NEW screens named '<Screen> V2'; keep the existing screens unchanged. New art direction '<name>': <signature, colours with their one job each, type contrast, what to remove>. <SCREEN V2>: <dominant element, then the rest in order>. ... No text inside illustrations, no invented user facts, nothing clipped, no large empty areas.
 
