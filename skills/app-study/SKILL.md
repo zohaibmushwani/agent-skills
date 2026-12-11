@@ -21,9 +21,6 @@ Read `references/safety.md` once per session. In short:
   close it yourself. If screens change that you did not cause, someone is using the phone: stop.
 - Never tap ads, purchase/subscribe/PRO, paid "AI" or credit actions, rating dialogs, delete/discard,
   share/export to outside, sign-in or permission grants. Observe them, don't trigger them.
-- Learning only: never copy the reference's code, shaders, images, sounds, fonts, name or logo into the
-  new project. Decompiled code stays in the scratchpad, never in the repo. Icons come from Material
-  Symbols / Iconify; art is generated or freely licensed.
 - Keep the user's project clean: crawl output, videos and decompiled files go to the scratchpad or a
   folder the user named, not into an unrelated repo.
 
@@ -80,12 +77,13 @@ up), then trigger it with `tn`. For beat-reactive apps, play a synthetic click t
 Write each result as a motion spec line: *what moves, from → to, duration, easing (or spring damping),
 trigger*.
 
-## 4. Optional: how it works inside (learn-only)
+## 4. Optional: how it works inside
 
 If the user wants to know *how* an effect, save format or render path works, read
 `references/apk-study.md`: pull the APK, list libraries and assets, decompile with jadx into the
-scratchpad, and write down **ideas** (architecture, data flow, file formats, constants that explain a
-behaviour). Never paste its code into the new project.
+scratchpad, and write `HOW_IT_WORKS.md` (architecture, data flow, file formats, constants that explain
+a behaviour). Keep the decompiled files in the scratchpad for the full development phase — reference
+them directly when implementing to understand the original approach, then adapt and improve.
 
 ## 5. Write the spec package
 
