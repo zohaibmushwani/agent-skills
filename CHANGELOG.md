@@ -1,4 +1,6 @@
 # Changelog
+## 0.12.0
+- New skill `app-study`: study a reference Android app on a phone (guarded crawl with notes log and per-transition recordings), measure motion with `motion.py` (changes, transition easing/duration/overshoot, pulse, beat sync), learn-only APK notes, spec-driven package with `screenspec.py`, and `compare.py` for build vs reference. Distilled from two real app studies; scripts tested on device and on synthetic videos; three eval cases written, not yet run.
 ## 0.11.0
 - stitch-design: anchor screen with locked preamble, standardize pass and prompt shape from public sources (untested, labelled as such).
 - stitch-design: art-direction step and approval gate on 3 key screens, self-critique redesign template, Stitch's documented prompting/variation advice and how to study public examples, send/review/viewport fixes, close-project step, new lessons, one more eval case (written, not yet run).

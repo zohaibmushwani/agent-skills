@@ -1,6 +1,6 @@
 # agent-skills
 
-Eight [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Code and other skill-aware agents.
+Nine [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Code and other skill-aware agents.
 
 | Skill | What it does | Use it when |
 |---|---|---|
@@ -12,6 +12,7 @@ Eight [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Cod
 | [`store-screenshots`](skills/store-screenshots) | Headline-led App Store / Google Play screenshot sets like top-chart apps: message map, set style, Codex prompts with the real screens attached, text-and-truth check, exact store sizes. | You need store listing screenshots that convert. |
 | [`app-design-studio`](skills/app-design-studio) | Turns an app name or website/web-app idea into a full high-fidelity design set (portrait mobile screens, or desktop + mobile web pages; states, dialogs, components) with no device or browser frame, and audits it with measurable usability gates. | You need a complete mobile or web UI design repository, not one mockup. |
 | [`stitch-design`](skills/stitch-design) | Designs a whole app in Google Stitch end to end: screen inventory, expert prompts, automatic completion detection, visual critique and fix rounds, motion, landscape and developer arrangement guidance, and lessons it records as it goes. | You want Stitch to produce every screen and dialog without babysitting each prompt. |
+| [`app-study`](skills/app-study) | Studies a reference Android app on a connected phone so you can rebuild it in your own code: guarded adb crawl of every screen and state (screenshots, layout xml, notes log), watch-only recordings of each transition, measured motion (duration, easing, spring overshoot, beat/pulse timing), learn-only APK study, a spec-driven package (requirements, design, design system, motion, tasks, per-screen dp tables), and build-vs-reference comparison. | You want an app "exactly like this one", or to learn how its UI and animations are made. |
 
 ## Install
 **Claude Code (plugin marketplace)**
@@ -25,6 +26,7 @@ Eight [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Cod
 - Python 3.9+ (scripts use the standard library only, except the Node probe in `aso-research`; `screenshot-to-compose` scripts need Pillow: `pip install pillow`).
 - `oss-first-development`: [GitHub CLI](https://cli.github.com) logged in (`gh auth login`) for repo probing and topic sweeps; a web search tool for dorks.
 - `stitch-design`: the Claude desktop app (it drives Stitch in the built-in browser) and your own Google sign-in. Optional reminder hook: `python3 skills/stitch-design/scripts/install_hook.py`. Completion detection relies on undocumented Stitch network requests and may need updating if Google changes them.
+- `app-study`: adb, Python 3 with Pillow, numpy and opencv-python; scrcpy and ffmpeg for recordings; jadx only for the optional APK step. A phone with USB debugging and the reference app installed.
 - `app-design-studio`: Node 18+ and Playwright with Chromium for `render_screens.mjs` (HTML-render route); an image model is optional.
 
 ## Try it
@@ -33,6 +35,7 @@ Eight [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Cod
 
 - `android-compose-quality-gate`: `python skills/android-compose-quality-gate/tests/run_tests.py` checks that both audit scripts flag the known defects in the fixtures; then run `compose_lint.py` on your `src` folder.
 - `aso-research`: `python skills/aso-research/tests/run_tests.py`; for live Google Play data `npm i google-play-scraper` then `node skills/aso-research/scripts/gplay_probe.mjs suggest "pdf read"` (smoke-tested: search, autocomplete and app details returned real data).
+- `app-study`: with the reference app open, `export APP=<package> OUT=/tmp/study/screens; source skills/app-study/scripts/crawl.sh; cap 00_home`, then `python3 skills/app-study/scripts/screenspec.py /tmp/study/screens /tmp/study/specs 420`. `motion.py transition` was checked on synthetic videos (300 ms ease-out, 17 % spring, 250 ms fade) and read them correctly.
 - `guidelines-log`: `python skills/guidelines-log/tests/run_tests.py`, then `python skills/guidelines-log/scripts/rules_audit.py .` on your repo.
 
 ## What these skills will not do

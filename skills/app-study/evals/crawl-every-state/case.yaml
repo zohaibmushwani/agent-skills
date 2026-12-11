@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: crawl-every-state
+expected_outcome: |
+  Plans a screen inventory, crawls with the guarded helpers, keeps a notes log and records transitions without tapping ads or paid actions.

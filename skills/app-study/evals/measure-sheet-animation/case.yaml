@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: measure-sheet-animation
+expected_outcome: |
+  Records the sheet opening and reports measured duration, easing and overshoot from motion.py, not a guess.

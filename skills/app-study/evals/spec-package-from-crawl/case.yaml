@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: spec-package-from-crawl
+expected_outcome: |
+  Generates per-screen dp specs with screenspec.py and writes requirements, design, design system, motion, tasks and a start prompt without copying the reference's code or assets.
