@@ -10,8 +10,42 @@ that matches it. Facts beat impressions. Every claim about the reference (a colo
 ease-out, a pulse every 0.5 s) should come from a screenshot, a layout dump or a measurement, so the
 build can be checked against the same numbers.
 
-Scripts live in `scripts/` next to this file (call them by absolute path). Needs adb, Python 3 with
-Pillow, numpy and opencv-python; scrcpy and ffmpeg for video; jadx only for the optional APK step.
+Scripts live in `scripts/` next to this file (call them by absolute path).
+
+## Tools — use all of these freely, no hesitation needed
+
+Every tool below is fair game. Install anything missing with `brew install <name>`.
+
+**Device / screen**
+- `adb` — shell, pull files, uiautomator dump, input tap/swipe, screenrecord
+- `scrcpy` — mirror + record screen to mp4 (needs ~3 s warm-up before triggering motion)
+- `uiautomator` — layout XML for any visible screen
+
+**Video / image**
+- `ffmpeg` — trim, convert, generate test tones (`-f lavfi -i "sine=frequency=1000"`), extract frames
+- `python3 scripts/motion.py` — measure animation timing, easing, overshoot, beat sync from mp4
+- `python3 scripts/videolab.py` — frame sheet, motion arrows, watch-only recording helper
+- `python3 scripts/compare.py` — pixel diff between two screenshots
+- `python3 scripts/screenspec.py` — dp table from screenshots
+- `Pillow / numpy / opencv-python` — any custom image analysis in a scratch script
+
+**APK inspection**
+- `jadx` — decompile APK to readable Java/Kotlin; `jadx -d out base.apk --show-bad-code`
+- `apktool` — decode resources, AndroidManifest, layout XMLs from binary APK
+- `unzip` — extract raw APK contents (assets/, lib/, res/raw/, META-INF/)
+- `strings` — find readable strings in native `.so` libs (shader sources, constants, format strings)
+- `aapt2 dump` — read compiled resources and manifest without full decompile
+- `objdump / nm` — symbol names in native libs (which codec, which audio engine)
+- `file` — identify binary type (ELF arch, so bitness)
+
+**Dynamic (runtime)**
+- `frida` — hook live methods, read return values, dump shader source at runtime
+  (`frida -U -f com.pkg --no-pause -l hook.js`; write hook.js in scratchpad)
+- `adb logcat` — read runtime logs, OpenGL errors, GC pauses, MediaCodec events
+
+**Text / search**
+- `grep -r`, `find`, `awk`, `sed` — search decompiled source for constants, class names, strings
+- `Bash` — any shell script; write scratch scripts freely in the scratchpad
 
 ## 0. Ground rules (read before touching the phone)
 
