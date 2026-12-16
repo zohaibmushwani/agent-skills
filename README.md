@@ -18,7 +18,7 @@ Nine [Agent Skills](https://docs.claude.com) (`SKILL.md` format) for Claude Code
 **Claude Code (plugin marketplace)**
 ```
 /plugin marketplace add zohaibmushwani/agent-skills
-/plugin install agent-skills@agent-skills
+/plugin install agent-skills@zohaib-skills
 ```
 **Manual:** copy a folder from `skills/` into `~/.claude/skills/` (all projects) or `<project>/.claude/skills/`.
 
