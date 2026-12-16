@@ -1,6 +1,6 @@
 # Motion and prototype
 
-Do this only after the static screens pass.
+Per-screen motion (the spec below) goes into each batch prompt. Do the prototype and the developer motion table only after the static screens pass.
 
 ## Choose the tool
 - **Stitch** (CSS motion, quick demo of one flow): observed to work only partly. Screen toolbar > Interact (or key `i`) runs a screen.

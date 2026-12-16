@@ -15,26 +15,26 @@ Act as an experience designer who knows Stitch. The user should not have to expl
 - `references/stitch-guide.md`: Stitch's own prompting advice, modes, variations, public examples.
 - `~/.claude/stitch-design-lessons.md`, if it exists: lessons recorded on this machine.
 
-Optional once per machine (ask the user first, it edits `~/.claude/settings.json`): `python3 scripts/install_hook.py` adds a reminder after a prompt is sent. It points at the legacy `wait.js`; skip it unless that signal is fixed.
+Optional once per machine (ask the user first, it edits `~/.claude/settings.json`): `python3 scripts/install_hook.py` adds a reminder after a prompt is sent. It points at `scripts/wait.js` (see 'Sending a prompt') and fires only when a prompt is sent with Return.
 
 ## Access and safety
 - Tools: `mcp__Claude_Browser__*`. The user signs in to Google and accepts terms themselves.
-- The Stitch UI is a cross-origin iframe: `find`, `read_page` and DOM scripts see nothing. Use screenshots and coordinates.
+- The Stitch UI is a cross-origin iframe: `find`, `read_page` and DOM scripts see nothing. Use screenshots and coordinates. (`scripts/wait.js` still works: it only watches request names.)
 - New work gets a new project; leave existing projects alone.
 - Do not upload the user's screenshots or files to Stitch without their permission.
 - Observe request names only; never read tokens or call Stitch's endpoints.
 
 ## Workflow
-**Quick mode** (5 screens or fewer, and no motion, responsive layout or developer handoff asked): do steps 1, 2 with its gate, 4, 5, 6 and 11 to 13; use step 3 only for screens left after the first 3; skip 7 to 10.
+**Quick mode** (5 screens or fewer, and no motion, responsive layout or developer handoff asked): do steps 1, 2 with its gate, 4, 5, 6 and 11 to 13; use step 3 only for screens left after the first 3; skip 7 to 10 (motion in the prompts still applies).
 
 1. **Inventory.** List EVERY required screen, state, dialog, sheet and toast from the user's source (Figma, spec, existing app) with an ID. Save it as `stitch-inventory.md` in the working folder with status per row: todo / generated / passed / skipped (why). State the count and ask only if the source is unclear.
 2. **Art direction and design system.** Choose one signature direction (`references/art-direction.md`). First prompt fixes it together with platform, size, fonts, colours, type scale, radius, spacing, accessibility and ad rules (template A) and asks for only 3 key screens: hub, core task, result.
    **Gate:** critique them as a demanding designer (not only the checklist), fix, then get the user's approval of the look before any batch. If the user asks for better without naming faults, do not ask which: say the faults yourself and redesign as NEW screens beside the old ones (template E).
-3. **Batches.** After approval, name one anchor screen and write the locked preamble (template F); start every later prompt with it. Related screens, 4 to 6 per prompt (template B); use smaller batches if screens get skipped or drift. Paywall, upsell and other money screens get their own detailed prompt (template C).
-4. **Wait** as in 'Sending a prompt' below; no script is needed.
+3. **Batches.** After approval, name one anchor screen and write the locked preamble (template F); start every later prompt with it. Related screens, 4 to 6 per prompt (template B); use smaller batches if screens get skipped or drift. Paywall, upsell and other money screens get their own detailed prompt (template C). If the app benefits from animation, put the motion spec (`references/motion-prototype.md`, including content visible by default, no opacity 0 start states, and `prefers-reduced-motion`) in every batch prompt, quick mode included, and review it with that batch.
+4. **Wait** with `scripts/wait.js` as in 'Sending a prompt' below; no manual waits.
 5. **Critique** (hybrid review below first) every new screen at 100% against `references/critique.md` (see Canvas handy moves for a view large enough). Never call a thumbnail "good".
 6. **Fix** failures before the next batch (template D). If a fix fails, change the approach, not just the wording. After about 3 approaches, tell the user what Stitch cannot do.
-7. **Motion and prototype**, if the user wants them or the app needs them: follow `references/motion-prototype.md`.
+7. **Prototype and motion handoff** (per-screen motion is already added in the batches), if the user wants them or the app needs them: follow `references/motion-prototype.md`.
 8. **Responsive layouts**, only if asked or present in the source: `references/responsive.md`.
 9. **Standardize**: compare headers, tabs, icons and spacing side by side with the anchor; fix drift on the affected screens (template G).
 10. **Arrange for developers**: group by module, number, add flow notes (`references/arrangement.md`, `scripts/layout.py`).
@@ -48,15 +48,21 @@ Selection first, every time (a prompt without the right chip edits the wrong scr
 2. The size badge under the screen must read the requested size (for example `390 x 884`). Open chat, click the input, type.
 3. Before sending, screenshot: exactly one chip, the right name. Then click the send arrow (it moves as the box grows; take it from a fresh screenshot). Return does not always send.
 4. Typical coordinates in the 800x576 frame: open chat (33,69), collapse (265,67), input (150,497), send (253,534). Take them from a screenshot, not from memory.
-Finished means: the reply text appears in chat, the screen shimmer is gone, then one screenshot. `wait` actions are capped at 10 s per call, so repeat them. Small single-screen edits finish in under a minute; do not resend.
-After a send, check the row for a duplicate new screen. Confirm the change in the html (hybrid review), not only in the reply.
+Know it finished with `scripts/wait.js`, the primary method:
+1. Once per page load (again after any navigation or reload), run the contents of `scripts/wait.js` with `javascript_tool`; it returns `ready`.
+2. Right before clicking send: `window.__stitch.reset()`.
+3. After sending: `JSON.stringify(await window.__stitch.wait(28000,20000))`. While `status` is `generating`, make the same call again (no reset in between).
+4. On `done`, take one screenshot to confirm: reply in chat, no shimmer. Small single-screen edits finish in under a minute; do not resend.
+5. Only on `no-polls-seen` after a send: screenshot (the prompt may not have been sent, or a short edit already finished), then fall back to MCP `list_screens` or a canvas check.
 
-Legacy: `scripts/wait.js` listened for rpcids `u4PhEb` and `yxssG`. Since 2026-12-09 the page polls other ids (for example `f6CJY`) and `wait.js` returns `no-polls-seen` for whole jobs. Treat it as a fallback only; if you use it, check the signal first.
+Never loop manual `computer` `wait` actions while the script works.
+First prompt from the Stitch home page: sending it navigates to a new project URL. Inject after the project page has loaded, skip the reset, and call `wait` as in 3; the polls continue there.
+After a send, check the row for a duplicate new screen. Confirm the change in the html (hybrid review), not only in the reply.
 
 ## Hybrid review: MCP for facts, browser for actions, pixels only when needed
 Canvas squinting is the slowest step. Split the work:
 1. **Drive in the browser chat** (prompts, marquee select, undo, delete, drag). MCP edits are unreliable (see lessons). Computer-use cannot click inside a browser, so it is not a driver here.
-2. **Detect completion with MCP, not wait.js**: `list_screens` before and after. New screen ids, or a changed screenshot/html file name for a selected screen, means it finished. Then confirm with one canvas screenshot.
+2. **Detect completion with `scripts/wait.js`** (see 'Sending a prompt'). MCP is the fallback after `no-polls-seen`: new screen ids in `list_screens`, or a changed screenshot/html file name for a selected screen, means it finished. Then confirm with one canvas screenshot.
 3. **Audit with MCP, no canvas** (cheap, do it for every screen):
    - frame size and position: `get_project` `screenInstances` (width, height, x, y, hidden). `list_screens` heights (780x1768 = 390x884 at 2x) can be a stored-screenshot artifact; the canvas size badge agrees with `screenInstances`.
    - duplicates: two visible instances at the same x,y are a real stack; `hidden: true` ones are ghosts of deleted screens. Compare titles with `stitch-inventory.md`.
