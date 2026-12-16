@@ -39,6 +39,7 @@ Optional once per machine (ask the user first, it edits `~/.claude/settings.json
 9. **Standardize**: compare headers, tabs, icons and spacing side by side with the anchor; fix drift on the affected screens (template G).
 10. **Arrange for developers**: group by module, number, add flow notes (`references/arrangement.md`, `scripts/layout.py`).
 11. **Reconcile** before finishing: every inventory row is passed or skipped with a reason. Report counts honestly: required, passed, generated but not reviewed, missing.
+    Before calling the design final or ready for developers, also check: every bottom-nav tab has the same header style and status bar; small pills and switches have a 48px tap area (transparent padding, drawn size unchanged); every destructive action has its own confirm whose copy is true for that action (for example, do not promise a restore that cannot happen).
 12. **Close.** If the user stops or closes the project, stop prompting at once. Keep the Stitch project (never delete it unasked). Write in the working folder: project link, counts, approved direction, what comes next, lessons.
 13. **Learn.** Append to `references/lessons.md` (format at its top); if this skill is installed as a plugin, append to `~/.claude/stitch-design-lessons.md` instead, because plugin updates replace the skill folder. Keep lessons generic: no product names, prices or project content. Do this after each failed prompt or good surprise, not only at the end.
 
