@@ -33,6 +33,7 @@ A screen passes only if all apply. Write the concrete fault for each failure.
 
 **Accessibility** (Android)
 - Text 12sp or larger, targets 48dp or larger, strong contrast (4.5:1 body text).
+- A filled mid or dark brand-colour button has white label text; if white is under 4.5:1, darken the fill (for example #047857) instead of switching to dark text. Dark text only on clearly light fills (mint, pastel). Zoom into every primary button label.
 - Stitch output is a picture here: say when sizes and contrast were judged by eye, not measured.
 
 **Money and trust**
