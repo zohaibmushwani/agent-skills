@@ -8,6 +8,7 @@ A screen can pass every checklist line and still look like any other app. Decide
 3. One job per colour: action, AI or special content, progress highlight.
 4. Hierarchy: one dominant element per screen, one very large figure or headline, fewer boxes.
 5. Where the signature does NOT go: forms, lists and settings stay light and calm.
+6. Default to a light, plain white top on every screen with one calm accent colour. Dark or saturated hero bands (for example deep green) read heavy and repeat on every screen; use one only on a single moment screen, never as a header on all. When unsure, offer a minimal variant beside it early (users picked the minimal white one).
 
 ## Self-critique questions
 - Cover the app name: could this be any app?
